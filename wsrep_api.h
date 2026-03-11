@@ -1481,6 +1481,13 @@ struct wsrep_st {
     wsrep_seqno_t (*pause) (wsrep_t* wsrep);
 
   /*!
+   * @brief Tries to desync and pause writeset applying/committing without blocking.
+   *
+   * @return global sequence number of the paused state,
+   */
+   wsrep_seqno_t (*try_desync_and_pause) (wsrep_t* wsrep);
+
+  /*!
    * @brief Resumes writeset applying/committing.
    */
     wsrep_status_t (*resume) (wsrep_t* wsrep);
